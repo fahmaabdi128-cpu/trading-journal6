@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fahma Abdi — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0B1120;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --primary: #3B82F6;
+    --secondary: #8B5CF6;
+    --text: #F9FAFB;
+    --text-muted: #9CA3AF;
+    --success: #22C55E;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(59,130,246,0.4);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: rgba(11,17,32,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 13px; font-weight: 600; padding: 8px 18px;
+    background: var(--primary); color: #fff;
+    border: none; border-radius: 8px; cursor: pointer;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 120px 2.5rem 80px;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow-2 {
+    position: absolute; bottom: -150px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 780px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--primary); text-transform: uppercase;
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    margin-bottom: 2rem;
+    background: rgba(59,130,246,0.08);
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(34,197,94,0.05); }
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-muted); max-width: 580px;
+    margin: 0 auto 1.5rem; line-height: 1.7;
+  }
+  .hero-intro {
+    font-size: 14px; color: var(--text-muted);
+    max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.8;
+    border-left: 2px solid var(--primary);
+    padding-left: 1rem; text-align: left;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 10px;
+    background: var(--primary); color: #fff;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(59,130,246,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.35);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 10px;
+    border: 1px solid var(--border-hover); color: var(--text);
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--primary);
+    background: rgba(59,130,246,0.08);
+  }
+  .hero-visual {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    max-width: 640px; margin-left: auto; margin-right: auto;
+  }
+  .stat-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat-mini:hover { border-color: var(--border-hover); }
+  .stat-mini .val {
+    font-size: 1.8rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-mini .lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; letter-spacing: 0.04em; }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  section { padding: 100px 2.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--primary);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 1rem; line-height: 1.15;
+  }
+  .section-desc {
+    font-size: 15px; color: var(--text-muted);
+    max-width: 560px; line-height: 1.8;
+  }
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 2.5rem;
+  }
+
+  /* ── ABOUT ─────────────────────────────────────────── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; margin-top: 3rem;
+  }
+  .about-text p { font-size: 15px; color: var(--text-muted); line-height: 1.9; margin-bottom: 1rem; }
+  .about-values { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .value-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .value-item:hover { border-color: var(--border-hover); }
+  .value-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(59,130,246,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .value-item h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .value-item p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+  .about-card .big-text {
+    font-size: 5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .about-card .big-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .about-card .divider-sm { height: 1px; background: var(--border); margin: 1.5rem 0; }
+  .about-card .mission {
+    font-size: 14px; line-height: 1.8; color: var(--text-muted);
+    font-style: italic;
+  }
+  .about-card .mission span { color: var(--text); font-style: normal; font-weight: 600; }
+
+  /* ── PROJECTS ─────────────────────────────────────── */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59,130,246,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .project-img {
+    height: 200px;
+    background: linear-gradient(135deg, #1a2236, #0f1829);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .project-img .placeholder-art {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .coming-soon-card .project-img {
+    background: repeating-linear-gradient(
+      45deg, var(--surface), var(--surface) 10px,
+      rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 20px
+    );
+  }
+  .project-status {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  }
+  .status-live { background: rgba(34,197,94,0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
+  .status-building { background: rgba(59,130,246,0.15); color: var(--primary); border: 1px solid rgba(59,130,246,0.3); }
+  .status-planned { background: rgba(156,163,175,0.1); color: var(--text-muted); border: 1px solid rgba(156,163,175,0.2); }
+  .project-body { padding: 1.5rem; }
+  .project-num { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .project-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem; }
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+  .tech-tag {
+    font-size: 11px; font-weight: 600; padding: 4px 10px;
+    border-radius: 6px; background: rgba(59,130,246,0.1);
+    color: var(--primary); border: 1px solid rgba(59,130,246,0.2);
+    letter-spacing: 0.02em;
+  }
+  .tech-tag.purple { background: rgba(139,92,246,0.1); color: #a78bfa; border-color: rgba(139,92,246,0.2); }
+  .tech-tag.green { background: rgba(34,197,94,0.1); color: #4ade80; border-color: rgba(34,197,94,0.2); }
+  .project-links { display: flex; gap: 8px; }
+  .link-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .link-github { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .link-github:hover { border-color: var(--text-muted); }
+  .link-demo { background: var(--primary); color: #fff; }
+  .link-demo:hover { opacity: 0.85; }
+
+  /* ── 39 CHALLENGE ─────────────────────────────────── */
+  .challenge-section { background: var(--surface); }
+  .challenge-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem; }
+  .progress-wrap { margin-bottom: 2.5rem; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .progress-count { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .progress-bar-bg {
+    height: 8px; background: rgba(255,255,255,0.05);
+    border-radius: 100px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 100px; width: 0%;
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .checklist-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500;
+    transition: border-color 0.2s;
+  }
+  .check-item:hover { border-color: var(--border-hover); }
+  .check-item.done { border-color: rgba(34,197,94,0.2); background: rgba(34,197,94,0.04); }
+  .check-item.building { border-color: rgba(59,130,246,0.2); background: rgba(59,130,246,0.04); }
+  .check-icon { font-size: 14px; }
+  .check-num { font-size: 10px; color: var(--text-muted); margin-left: auto; font-weight: 600; }
+
+  /* ── CURRENTLY BUILDING ───────────────────────────── */
+  .building-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-top: 3rem;
+  }
+  .building-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .building-card:hover { border-color: var(--border-hover); }
+  .building-card.active {
+    border-color: rgba(59,130,246,0.4);
+    background: rgba(59,130,246,0.04);
+  }
+  .building-card.active::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+  .bc-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 10px;
+    color: var(--text-muted);
+  }
+  .building-card.active .bc-label { color: var(--primary); }
+  .bc-emoji { font-size: 24px; margin-bottom: 8px; }
+  .bc-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .bc-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── SKILLS ───────────────────────────────────────── */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .skill-category {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-category:hover { border-color: var(--border-hover); }
+  .skill-cat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .skill-cat-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .skill-cat-title { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12px; padding: 5px 11px; border-radius: 7px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    color: var(--text-muted); font-weight: 500;
+    transition: all 0.2s;
+  }
+  .skill-pill:hover { background: rgba(59,130,246,0.1); color: var(--primary); border-color: rgba(59,130,246,0.3); }
+
+  /* ── JOURNEY TIMELINE ─────────────────────────────── */
+  .timeline { position: relative; margin-top: 3rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
+  }
+  .tl-item { display: flex; gap: 2rem; margin-bottom: 2rem; position: relative; }
+  .tl-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--primary);
+    flex-shrink: 0; z-index: 1;
+  }
+  .tl-content {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem; flex: 1;
+    transition: border-color 0.2s;
+  }
+  .tl-content:hover { border-color: var(--border-hover); }
+  .tl-year { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .tl-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tl-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── STATS ────────────────────────────────────────── */
+  .stats-section { background: var(--surface); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .stat-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem;
+    text-align: center; position: relative; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  }
+  .stat-number {
+    font-size: 3rem; font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; opacity: 0.7; }
+
+  /* ── CONTACT ──────────────────────────────────────── */
+  .contact-inner {
+    max-width: 680px; margin: 3rem auto 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .contact-inner::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+  .contact-inner h2 {
+    font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .contact-inner p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--border); color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--primary); background: rgba(59,130,246,0.08); color: var(--primary); }
+  .contact-link.primary-link { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .contact-link.primary-link:hover { opacity: 0.85; background: var(--primary); color: #fff; }
+  .form-placeholder {
+    margin-top: 2rem; padding: 1.5rem; border-radius: 12px;
+    border: 1px dashed rgba(59,130,246,0.3);
+    font-size: 12px; color: var(--text-muted);
+    background: rgba(59,130,246,0.03);
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-name { font-size: 14px; font-weight: 700; }
+  .footer-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .footer-built { font-size: 12px; color: var(--text-muted); text-align: right; }
+  .footer-built span { color: var(--primary); }
+
+  /* ── MOBILE NAV ───────────────────────────────────── */
+  .hamburger { display: none; cursor: pointer; background: none; border: none; color: var(--text); font-size: 1.5rem; }
+
+  /* ── FADE IN ──────────────────────────────────────── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    section { padding: 70px 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .building-grid { grid-template-columns: 1fr; }
+    .hero { padding: 100px 1.25rem 60px; }
+    .hero-visual { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-built { text-align: center; }
+    .divider { margin: 0 1.25rem; }
+  }
+
+  /* ── SCROLLBAR ────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Fahma Abdi</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#challenge">39 Challenge</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge fade-in">
+      <span class="dot"></span>
+      Available for opportunities
+    </div>
+    <h1 class="fade-in" style="transition-delay:0.1s">
+      Hi, I'm <span>Fahma Abdi.</span>
+    </h1>
+    <p class="hero-sub fade-in" style="transition-delay:0.2s">
+      Software Engineer designing and building practical digital products while documenting my journey through 39 real-world web applications.
+    </p>
+    <p class="hero-intro fade-in" style="transition-delay:0.3s">
+      I believe software engineering is best learned by building. Every application I create strengthens my problem-solving skills, deepens my technical knowledge, and brings me one step closer to becoming an exceptional engineer.
+    </p>
+    <div class="hero-btns fade-in" style="transition-delay:0.4s">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        View Projects
+      </a>
+      <a href="#contact" class="btn-ghost">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        Get In Touch
+      </a>
+    </div>
+    <div class="hero-visual fade-in" style="transition-delay:0.5s">
+      <div class="stat-mini"><div class="val">1</div><div class="lbl">App live</div></div>
+      <div class="stat-mini"><div class="val">39</div><div class="lbl">Total goal</div></div>
+      <div class="stat-mini"><div class="val">∞</div><div class="lbl">Still learning</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label fade-in">About</p>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <h2 class="section-title">Engineered by curiosity.<br/>Driven by craft.</h2>
+        <p>I'm a Software Engineer passionate about solving real-world problems through technology. Rather than relying only on tutorials, I learn by designing, building, testing, and deploying complete applications.</p>
+        <p>My mission is to create 39 meaningful web applications that demonstrate continuous growth in software engineering, system design, user experience, and product development.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon">🏗️</div>
+            <div>
+              <h4>Build to learn</h4>
+              <p>Real projects teach what tutorials can't. I ship, break, fix, and ship again.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🎨</div>
+            <div>
+              <h4>Design matters</h4>
+              <p>Every product I build should feel as good as it works.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">📈</div>
+            <div>
+              <h4>Document progress</h4>
+              <p>Public accountability makes me build better and faster.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-card fade-in" style="transition-delay:0.2s">
+        <div class="big-text">39</div>
+        <div class="big-label">Real-world applications to build</div>
+        <div class="divider-sm"></div>
+        <p class="mission">
+          <span>"</span> Building software is not just about writing code. It's about
+          <span>understanding problems</span>, designing solutions, and creating products that
+          <span>genuinely help people</span>. That's the standard I hold myself to. <span>"</span>
+        </p>
+        <div class="divider-sm"></div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:1.4rem;font-weight:800;color:#3B82F6">2026</div>
+            <div style="font-size:11px;color:var(--text-muted)">Journey started</div>
+          </div>
+          <div>
+            <div style="font-size:1.4rem;font-weight:800;color:#8B5CF6">Full-stack</div>
+            <div style="font-size:11px;color:var(--text-muted)">Engineering focus</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label fade-in">Featured Projects</p>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+      <h2 class="section-title fade-in">Products I've built.</h2>
+      <p class="section-desc fade-in" style="font-size:13px;">Each project solves a real problem. No tutorials — only shipping.</p>
+    </div>
+    <div class="projects-grid">
+      <!-- Project 1: Trading Journal -->
+      <div class="project-card fade-in">
+        <div class="project-img">
+          <span class="project-status status-building">🚧 In Review</span>
+          <svg width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="70" width="15" height="40" rx="3" fill="#3B82F6" opacity="0.8"/>
+            <rect x="32" y="50" width="15" height="60" rx="3" fill="#8B5CF6" opacity="0.8"/>
+            <rect x="54" y="60" width="15" height="50" rx="3" fill="#3B82F6" opacity="0.6"/>
+            <rect x="76" y="30" width="15" height="80" rx="3" fill="#22C55E" opacity="0.8"/>
+            <rect x="98" y="45" width="15" height="65" rx="3" fill="#8B5CF6" opacity="0.6"/>
+            <rect x="120" y="20" width="15" height="90" rx="3" fill="#3B82F6" opacity="0.9"/>
+            <rect x="142" y="40" width="15" height="70" rx="3" fill="#22C55E" opacity="0.7"/>
+            <polyline points="17,65 39,45 61,55 83,25 105,40 127,15 149,35" stroke="#22C55E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <p class="project-num">Project 01 / 39</p>
+          <h3 class="project-title">Trading Journal</h3>
+          <p class="project-desc">A web application that helps traders document, analyze, and improve their trading performance through structured journaling and insightful analytics.</p>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag purple">Node.js</span>
+            <span class="tech-tag green">PostgreSQL</span>
+            <span class="tech-tag">Tailwind</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="link-btn link-github">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="link-btn link-demo">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder 2 -->
+      <div class="project-card coming-soon-card fade-in" style="transition-delay:0.1s">
+        <div class="project-img">
+          <span class="project-status status-planned">Coming soon</span>
+          <div style="text-align:center;color:var(--text-muted)">
+            <div style="font-size:40px;margin-bottom:8px">📊</div>
+            <div style="font-size:13px;font-weight:600">Expense Tracker</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-num">Project 02 / 39</p>
+          <h3 class="project-title">Expense Tracker</h3>
+          <p class="project-desc">A clean, visual tool for tracking personal finances, categorizing expenses, and building better money habits over time.</p>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag green">Chart.js</span>
+            <span class="tech-tag purple">Supabase</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="link-btn link-github" style="opacity:0.5;pointer-events:none">GitHub</a>
+            <a href="#" class="link-btn link-demo" style="opacity:0.5;pointer-events:none">Coming soon</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder 3 -->
+      <div class="project-card coming-soon-card fade-in" style="transition-delay:0.2s">
+        <div class="project-img">
+          <span class="project-status status-planned">Coming soon</span>
+          <div style="text-align:center;color:var(--text-muted)">
+            <div style="font-size:40px;margin-bottom:8px">✅</div>
+            <div style="font-size:13px;font-weight:600">Habit Tracker</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-num">Project 03 / 39</p>
+          <h3 class="project-title">Habit Tracker</h3>
+          <p class="project-desc">Build consistency through daily habit tracking, streak monitoring, and visual progress that makes discipline feel rewarding.</p>
+          <div class="tech-stack">
+            <span class="tech-tag">Next.js</span>
+            <span class="tech-tag purple">Tailwind</span>
+            <span class="tech-tag green">SQLite</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="link-btn link-github" style="opacity:0.5;pointer-events:none">GitHub</a>
+            <a href="#" class="link-btn link-demo" style="opacity:0.5;pointer-events:none">Coming soon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 39 CHALLENGE -->
+<section class="challenge-section" id="challenge">
+  <div class="container">
+    <p class="section-label fade-in">The Mission</p>
+    <div class="challenge-header">
+      <div>
+        <h2 class="section-title fade-in">39 Websites Challenge</h2>
+        <p class="section-desc fade-in">Building 39 real-world web applications to sharpen software engineering skills, solve practical problems, and document a public journey. Every completed project represents new knowledge and stronger engineering practices.</p>
+      </div>
+    </div>
+    <div class="progress-wrap fade-in">
+      <div class="progress-meta">
+        <span class="progress-label">Overall progress</span>
+        <span class="progress-count">1 / 39 completed</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <div class="checklist-grid fade-in">
+      <div class="check-item done"><span class="check-icon">✅</span> Portfolio<span class="check-num">01</span></div>
+      <div class="check-item building"><span class="check-icon">🚧</span> Trading Journal<span class="check-num">02</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Expense Tracker<span class="check-num">03</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Habit Tracker<span class="check-num">04</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> AI Notes App<span class="check-num">05</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Invoice Generator<span class="check-num">06</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Link in Bio Tool<span class="check-num">07</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Weather App<span class="check-num">08</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Job Tracker<span class="check-num">09</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> SaaS Landing Page<span class="check-num">10</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> Restaurant Site<span class="check-num">11</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> AI-powered Tool<span class="check-num">12</span></div>
+      <div class="check-item"><span class="check-icon">⬜</span> To be revealed...<span class="check-num">13–39</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CURRENTLY BUILDING -->
+<section id="building">
+  <div class="container">
+    <p class="section-label fade-in">Status</p>
+    <h2 class="section-title fade-in">What I'm working on now.</h2>
+    <div class="building-grid">
+      <div class="building-card fade-in">
+        <div class="bc-label">✅ Completed</div>
+        <div class="bc-emoji">🌐</div>
+        <div class="bc-name">Portfolio</div>
+        <div class="bc-desc">Personal portfolio showcasing the 39 websites challenge and engineering journey.</div>
+      </div>
+      <div class="building-card active fade-in" style="transition-delay:0.1s">
+        <div class="bc-label">🚧 Currently building</div>
+        <div class="bc-emoji">📈</div>
+        <div class="bc-name">Trading Journal</div>
+        <div class="bc-desc">Awaiting client feedback to build the full SaaS version with subscription model for traders.</div>
+      </div>
+      <div class="building-card fade-in" style="transition-delay:0.2s">
+        <div class="bc-label">📋 Up next</div>
+        <div class="bc-emoji">💰</div>
+        <div class="bc-name">Expense Tracker</div>
+        <div class="bc-desc">A clean personal finance tool with visual breakdowns and category tracking.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label fade-in">Toolkit</p>
+    <h2 class="section-title fade-in">Technologies I build with.</h2>
+    <div class="skills-grid">
+      <div class="skill-category fade-in">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" style="background:rgba(59,130,246,0.12)">🎨</div>
+          <span class="skill-cat-title">Frontend</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">HTML</span>
+          <span class="skill-pill">CSS</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">React</span>
+          <span class="skill-pill">Vite</span>
+          <span class="skill-pill">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in" style="transition-delay:0.1s">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" style="background:rgba(139,92,246,0.12)">⚙️</div>
+          <span class="skill-cat-title">Backend</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Express</span>
+          <span class="skill-pill">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in" style="transition-delay:0.2s">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" style="background:rgba(34,197,94,0.12)">🗄️</div>
+          <span class="skill-cat-title">Database</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">PostgreSQL</span>
+          <span class="skill-pill">MongoDB</span>
+          <span class="skill-pill">Supabase</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in" style="transition-delay:0.3s">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon" style="background:rgba(251,191,36,0.12)">🛠️</div>
+          <span class="skill-cat-title">Tools</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">Cursor</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">Vercel</span>
+          <span class="skill-pill">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="container">
+    <p class="section-label fade-in">Timeline</p>
+    <h2 class="section-title fade-in">The journey so far.</h2>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-dot">26</div>
+        <div class="tl-content">
+          <div class="tl-year">2026 — Chapter 1</div>
+          <div class="tl-title">Started the Software Engineering journey</div>
+          <div class="tl-desc">Committed to learning by building real products instead of just consuming tutorials. Set the goal of 39 web applications.</div>
+        </div>
+      </div>
+      <div class="tl-item fade-in" style="transition-delay:0.1s">
+        <div class="tl-dot">🌐</div>
+        <div class="tl-content">
+          <div class="tl-year">2026 — Project 01</div>
+          <div class="tl-title">Designed & built this portfolio</div>
+          <div class="tl-desc">Started with a proper design brief, designed in Figma, built with React and Tailwind. First public piece of the journey.</div>
+        </div>
+      </div>
+      <div class="tl-item fade-in" style="transition-delay:0.2s">
+        <div class="tl-dot">📈</div>
+        <div class="tl-content">
+          <div class="tl-year">2026 — Project 02</div>
+          <div class="tl-title">Built the Trading Journal</div>
+          <div class="tl-desc">A real client project. Awaiting feedback to evolve it into a full SaaS product with subscriptions, used by real traders.</div>
+        </div>
+      </div>
+      <div class="tl-item fade-in" style="transition-delay:0.3s">
+        <div class="tl-dot">🚀</div>
+        <div class="tl-content">
+          <div class="tl-year">2026 — Ongoing</div>
+          <div class="tl-title">Continuing to build, ship, and improve</div>
+          <div class="tl-desc">Every month, new projects. Every project, new skills. The 39 challenge is a living record of continuous engineering growth.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <p class="section-label fade-in">By the numbers</p>
+    <h2 class="section-title fade-in">Progress in motion.</h2>
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Apps shipped</div>
+        <div class="stat-sub">and counting</div>
+      </div>
+      <div class="stat-card fade-in" style="transition-delay:0.1s">
+        <div class="stat-number">2.6%</div>
+        <div class="stat-label">39 Challenge progress</div>
+        <div class="stat-sub">1 of 39 complete</div>
+      </div>
+      <div class="stat-card fade-in" style="transition-delay:0.2s">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Technologies learned</div>
+        <div class="stat-sub">React to PostgreSQL</div>
+      </div>
+      <div class="stat-card fade-in" style="transition-delay:0.3s">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Problems left to solve</div>
+        <div class="stat-sub">The best kind of metric</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label fade-in" style="text-align:center">Contact</p>
+    <div class="contact-inner fade-in">
+      <h2>Let's build something<br/>meaningful together.</h2>
+      <p>I'm always open to interesting conversations, collaboration opportunities, and projects that push me to grow. Whether you're a potential client, a fellow developer, or someone with a great idea — reach out.</p>
+      <div class="contact-links">
+        <a href="https://github.com/fahmaabdi128-cpu" target="_blank" class="contact-link primary-link">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+
+        <a href="mailto:fahmaabdi128@gmail.com" class="contact-link">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Email me
+        </a>
+      </div>
+      <div class="form-placeholder">
+        📬 Contact form coming in a future update — checking the 39 challenge list.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">Fahma Abdi</div>
+    <div class="footer-role">Software Engineer</div>
+  </div>
+  <div class="footer-built">
+    Built with <span>React · Vite · Tailwind CSS</span><br/>
+    Deployed on <span>Vercel</span> · Designed in <span>Figma</span>
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Progress bar animate on scroll
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          document.getElementById('progress-fill').style.width = '2.6%';
+        }, 300);
+      }
+    });
+  }, { threshold: 0.3 });
+  const progressSection = document.getElementById('challenge');
+  if (progressSection) progressObserver.observe(progressSection);
+
+  // Smooth active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--text)' : '';
+    });
+  });
+</script>
+</body>
+</html>
